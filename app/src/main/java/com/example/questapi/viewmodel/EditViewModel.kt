@@ -6,53 +6,42 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.questapi.modeldata.DataSiswa
 import com.example.questapi.repositori.RepositoryDataSiswa
 import com.example.questapi.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
-import retrofit2.HttpException
 import retrofit2.Response
-import java.io.IOException
 
-class EditViewModel {
-    sealed interface StatusUIDetail {
-        data class Success(val satusiswa: DataSiswa) : StatusUIDetail
-        object Error : StatusUIDetail
-        object Loading : StatusUIDetail
+class EditViewModel(savedStateHandle: SavedStateHandle,private val repositoryDataSiswa: RepositoryDataSiswa): ViewModel() {
+    var uiStateSiswa by mutableStateOf(UIStateSiswa())
+        private set
+
+    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
+    init {
+        viewModelScope.launch {
+            uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                .toUiStateSiswa(true)
+        }
     }
 
-    class DetailViewModel(savedStateHandle: SavedStateHandle,private val repositoryDataSiswa: RepositoryDataSiswa): ViewModel() {
+    fun updateUiState(detailSiswa: DetailSiswa) {
+        uiStateSiswa =
+            UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput(detailSiswa))
+    }
 
-        private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
-        var statusUIDetail:StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
-            private set
-
-        init {
-            getSatuSiswa()
+    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
+        return with(uiState) {
+            nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
         }
+    }
 
-        fun getSatuSiswa(){
-            viewModelScope.launch {
-                statusUIDetail = StatusUIDetail.Loading
-                statusUIDetail = try {
-                    StatusUIDetail.Success(satusiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
-                }
-                catch (e: IOException){
-                    StatusUIDetail.Error
-                }
-                catch (e: HttpException){
-                    StatusUIDetail.Error
-                }
-            }
-        }
+    suspend fun editSatuSiswa() {
+        if (validasiInput(uiStateSiswa.detailSiswa)) {
+            val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(idSiswa, uiStateSiswa.detailSiswa.toDataSiswa())
 
-        suspend fun hapusSatuSiswa(){
-            val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
-
-            if (resp.isSuccessful){
-                println("Sukses Hapus Data : ${resp.message()}")
+            if (call.isSuccessful) {
+                println("Update Sukses : ${call.message()}")
             } else {
-                println("Gagal Hapus Data : ${resp.errorBody()}")
+                println("Update Error : ${call.errorBody()}")
             }
         }
     }
