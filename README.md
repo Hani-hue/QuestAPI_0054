@@ -1,4 +1,4 @@
-<img width="1080" height="2400" alt="02_entry_kosong" src="https://github.com/user-attachments/assets/cb56de88-ff68-427a-8045-b6bbf9bd5e8a" />
+<img width="1080" height="2400" alt="01_home_baca" src="https://github.com/user-attachments/assets/e4c9ce9f-9b79-4e1d-8326-26283ec89c7f" />
 <img width="1080" height="2400" alt="02_entry_kosong" src="https://github.com/user-attachments/assets/d2eb98a7-0ea0-4fb7-ba55-a9fedc15d29d" />
 <img width="1080" height="2400" alt="03_entry_terisi" src="https://github.com/user-attachments/assets/e05dbae5-08e9-49f5-ab5c-ba12055af810" />
 <img width="1080" height="2400" alt="04_hasil_tambah" src="https://github.com/user-attachments/assets/a3998a31-073e-4259-b30f-d32c71f7f3fe" />
@@ -8,6 +8,7 @@
 <img width="1080" height="2400" alt="08_hasil_edit" src="https://github.com/user-attachments/assets/0927aa41-a6df-42e0-936f-4991f9a622f1" />
 <img width="1080" height="2400" alt="09_detail_setelah_edit" src="https://github.com/user-attachments/assets/d338cf2f-17ee-4b37-9ccf-330a8ed44d54" />
 <img width="1080" height="2400" alt="10_konfirmasi_hapus" src="https://github.com/user-attachments/assets/a45a80ba-9d4f-47a6-b033-d91c241831ba" />
-![Uploading 11_hasil_hapus.png…]()
+<img width="1080" height="2400" alt="11_hasil_hapus" src="https://github.com/user-attachments/assets/4b3f2cf5-ea93-4755-bf1f-ca82f5d464a6" />
+
 
 
